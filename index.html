@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GrossDump - Catch The Trash</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:#111;
+font-family:Arial;
+color:white;
+text-align:center;
+}
+
+#game{
+position:relative;
+width:100vw;
+height:100vh;
+}
+
+#bin{
+position:absolute;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+font-size:60px;
+}
+
+.trash{
+position:absolute;
+font-size:40px;
+}
+
+#score{
+position:absolute;
+top:10px;
+left:10px;
+font-size:24px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+<div id="score">Score : 0</div>
+
+<div id="bin">🗑️</div>
+
+</div>
+
+<script>
+
+let game=document.getElementById("game");
+let bin=document.getElementById("bin");
+
+let score=0;
+let speed=3;
+
+let binX=window.innerWidth/2;
+
+document.addEventListener("mousemove",e=>{
+binX=e.clientX;
+bin.style.left=binX+"px";
+});
+
+document.addEventListener("touchmove",e=>{
+binX=e.touches[0].clientX;
+bin.style.left=binX+"px";
+});
+
+function spawnTrash(){
+
+let trash=document.createElement("div");
+
+trash.className="trash";
+
+let emojis=["🍌","🧻","🥤","🍕","🗞️","🍔"];
+
+trash.innerText=
+emojis[Math.floor(Math.random()*emojis.length)];
+
+let x=Math.random()*window.innerWidth;
+
+trash.style.left=x+"px";
+
+game.appendChild(trash);
+
+let y=0;
+
+let fall=setInterval(()=>{
+
+y+=speed;
+
+trash.style.top=y+"px";
+
+let binRect=bin.getBoundingClientRect();
+let trashRect=trash.getBoundingClientRect();
+
+if(
+trashRect.bottom>=binRect.top &&
+trashRect.left<binRect.right &&
+trashRect.right>binRect.left
+){
+
+score++;
+
+document.getElementById("score")
+.innerText="Score : "+score;
+
+trash.remove();
+
+clearInterval(fall);
+
+speed+=0.1;
+
+}
+
+if(y>window.innerHeight){
+
+trash.remove();
+
+clearInterval(fall);
+
+}
+
+},20);
+
+}
+
+setInterval(spawnTrash,1200);
+
+</script>
+
+</body>
+</html>
